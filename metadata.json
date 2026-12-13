@@ -1,0 +1,6 @@
+{
+  "name": "ANIKET-SELER",
+  "description": "Trusted colour trading prediction panels and VIP access store with instant QR checkout, key delivery, and order vault.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

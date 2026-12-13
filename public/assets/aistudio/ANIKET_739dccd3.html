@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0a0a0f" />
+<title>ANIKET — VIP System</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Orbitron:wght@500;700;800;900&display=swap" rel="stylesheet" />
+<script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://cdn.jsdelivr.net/npm/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#030308;--glass:rgba(255,255,255,.08);--t1:#fff;--t2:rgba(235,235,245,.85);--t3:rgba(235,235,245,.5);--p:#00d4ff;--s:#a855f7;--ok:#00ff88;--no:#ff2244;--jp:#ffd700;--tab:rgba(3,3,10,.98);--card-solid:rgba(10,10,18,.98)}
+body{background:var(--bg);color:var(--t1);font-family:"Plus Jakarta Sans",sans-serif;height:100dvh;overflow:hidden;display:flex;align-items:center;justify-content:center;background-image:radial-gradient(ellipse 80% 50% at top,rgba(0,212,255,.04),transparent),radial-gradient(ellipse 60% 40% at bottom,rgba(255,0,51,.04),transparent)}
+.liq{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.liq .o{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;animation:drift 12s ease-in-out infinite}
+.liq .o:nth-child(1){width:320px;height:320px;background:rgba(0,212,255,.3);top:-80px;right:-60px}
+.liq .o:nth-child(2){width:260px;height:260px;background:rgba(168,85,247,.2);bottom:10%;left:-50px;animation-delay:-4s}
+.liq .o:nth-child(3){width:200px;height:200px;background:rgba(34,197,94,.1);bottom:30%;right:-40px;animation-delay:-7s}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(25px,-20px) scale(1.08)}66%{transform:translate(-15px,25px) scale(.96)}}
+.shell{width:100%;max-width:440px;margin:0 auto;height:92vh;max-height:940px;background:var(--bg);border-radius:38px;overflow:hidden;position:relative;z-index:2;display:flex;flex-direction:column;border:1px solid rgba(0,212,255,.12);box-shadow:0 0 0 1px rgba(0,212,255,.15),0 0 60px rgba(0,212,255,.08),0 30px 80px rgba(0,0,0,.9)}
+header{padding:12px 16px 8px;flex-shrink:0}
+.di{background:rgba(0,0,0,.55);backdrop-filter:blur(18px);border:1px solid var(--glass);border-radius:48px;padding:6px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logo-wrap{width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0;border:1.5px solid rgba(0,212,255,.6);box-shadow:0 0 12px rgba(0,212,255,.5);animation:pulseLogo 2.2s ease-in-out infinite;background:#000;display:flex;align-items:center;justify-content:center;font-family:"Orbitron";font-weight:900;font-size:13px;color:#00d4ff}
+.logo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes pulseLogo{0%,100%{box-shadow:0 0 8px rgba(0,212,255,.4)}50%{box-shadow:0 0 20px rgba(0,212,255,.9)}}
+.app-name{font-family:"Orbitron";font-size:12px;font-weight:800;letter-spacing:.8px}
+.vip{font-size:7px;font-weight:800;background:linear-gradient(135deg,#00d4ff,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent;text-transform:uppercase;letter-spacing:1px}
+.dl-hdr-btn{background:linear-gradient(135deg,#00d4ff,#a855f7);border:none;border-radius:20px;padding:6px 11px;color:#fff;font-family:"Orbitron";font-size:8px;font-weight:800;letter-spacing:.6px;cursor:pointer;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.ca{flex:1;overflow-y:auto;padding:12px 14px 85px;scrollbar-width:thin}
+.ca::-webkit-scrollbar{width:3px}
+.gc{background:var(--card-solid);border:1px solid rgba(0,212,255,.07);border-top:1px solid rgba(0,212,255,.2);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:0 12px 40px rgba(0,0,0,.9);position:relative;overflow:hidden}
+.tab-bar{position:absolute;bottom:0;left:0;width:100%;height:68px;background:var(--tab);backdrop-filter:blur(24px);border-top:1px solid var(--glass);display:flex;justify-content:space-evenly;align-items:center;padding-bottom:6px;z-index:110}
+.tb{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--t3);font-size:9px;font-weight:600;width:56px;cursor:pointer;font-family:inherit}
+.tb ion-icon{font-size:20px}
+.tb.on{color:var(--p)}
+.tb.on::after{content:"";margin-top:3px;width:20px;height:2px;background:var(--p);border-radius:2px}
+.dash-hero{background:linear-gradient(160deg,rgba(14,14,24,1),rgba(5,5,12,1));border-radius:28px;padding:18px 16px 24px;margin-bottom:14px;border:1px solid rgba(0,212,255,.12);position:relative;overflow:hidden}
+.hero-top-bar{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.45);padding:8px 14px;border-radius:40px;margin-bottom:18px;gap:8px}
+.orb-wrapper{width:190px;height:190px;margin:0 auto 18px;position:relative;display:flex;align-items:center;justify-content:center}
+.orb-ring-1,.orb-ring-2,.orb-ring-3{position:absolute;border-radius:50%;pointer-events:none}
+.orb-ring-1{inset:0;border:2px dashed rgba(0,212,255,.7);animation:spinRing 12s linear infinite}
+.orb-ring-2{inset:-12px;border:1.5px solid rgba(168,85,247,.6);border-top-color:transparent;animation:spinRing 18s linear infinite reverse}
+.orb-ring-3{inset:-22px;border:1px solid rgba(0,255,136,.15);border-top-color:rgba(0,255,136,.5);animation:spinRing 25s linear infinite}
+@keyframes spinRing{100%{transform:rotate(360deg)}}
+.prediction-orb{width:162px;height:162px;background:radial-gradient(circle at 35% 30%,#14143a,#030312);border-radius:50%;border:1.5px solid rgba(0,212,255,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;padding:8px}
+.orb-title{font-size:8px;letter-spacing:2px;color:var(--t3);text-transform:uppercase;margin-bottom:2px}
+.new-pred-result{font-family:"Orbitron",monospace;font-size:30px;font-weight:900;background:linear-gradient(135deg,#00d4ff,#a855f7,#00ffaa);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:2px;filter:drop-shadow(0 0 10px rgba(0,212,255,.5))}
+.pred-pair-row{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0}
+.pred-num-img{width:38px;height:38px;object-fit:contain;display:block}
+.pred-size-badge{font-size:8px;color:rgba(0,212,255,.8);letter-spacing:1.5px;text-transform:uppercase;font-family:"Orbitron";font-weight:700}
+.nums-row{display:flex;justify-content:center;gap:5px;margin-top:12px;flex-wrap:wrap;position:relative;z-index:2}
+.nb{width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.5);border:2px solid;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:2px;transition:all .3s;cursor:pointer}
+.nb img{width:100%;height:100%;object-fit:contain}
+.nb.hot{transform:scale(1.18);animation:hotPulse 1.5s ease-in-out infinite}
+@keyframes hotPulse{0%,100%{box-shadow:0 0 15px currentColor}50%{box-shadow:0 0 25px currentColor,0 0 45px currentColor}}
+.single-number{margin-top:10px;text-align:center;font-size:11px;color:var(--t2);background:rgba(0,0,0,.4);padding:5px 12px;border-radius:30px;display:flex;align-items:center;justify-content:center;gap:6px;font-family:"Orbitron";letter-spacing:1px;position:relative;z-index:2}
+.single-number span{font-weight:800;font-size:14px}
+.verify-strip{margin-top:12px;padding:10px;border-radius:18px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.08)}
+.verify-title{font-size:9px;color:var(--t3);font-family:"Orbitron";letter-spacing:.8px;text-align:center;margin-bottom:8px;text-transform:uppercase}
+.verify-btns{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.vbtn{min-height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:#fff;font-family:"Orbitron";font-size:12px;font-weight:800;cursor:pointer}
+.vbtn.picked{border-color:#00d4ff;background:rgba(0,212,255,.2);color:#00d4ff}
+.copy-btn{background:linear-gradient(135deg,#00d4ff,#a855f7);border:none;border-radius:30px;padding:9px 22px;font-size:11px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;margin:12px auto 0;width:fit-content;font-family:inherit;position:relative;z-index:2}
+.engine-status-row{display:flex;gap:6px;margin-bottom:12px;justify-content:center;flex-wrap:wrap}
+.engine-chip{background:rgba(0,0,0,.85);border:1px solid rgba(0,212,255,.2);border-radius:16px;padding:5px 11px;font-size:8px;font-weight:700;font-family:"Orbitron";display:flex;align-items:center;gap:5px}
+.engine-chip .dot{width:5px;height:5px;border-radius:50%;background:#00ff88}
+.engine-chip.cpu .dot{background:#00d4ff}.engine-chip.gpu .dot{background:#a855f7}.engine-chip.mb .dot{background:#f59e0b}.engine-chip.p3 .dot{background:#22c55e}.engine-chip.ultra .dot{background:#00ff88}
+.jackpot-counter{background:linear-gradient(135deg,rgba(255,200,0,.08),rgba(255,80,0,.06));border:1px solid rgba(255,200,0,.35);border-radius:18px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.jp-counter-label{font-family:"Orbitron";font-size:8px;letter-spacing:1px;color:rgba(255,200,0,.7);text-transform:uppercase}
+.jp-counter-val{font-family:"Orbitron";font-size:20px;font-weight:900;color:#ffd700}
+.modern-bar-track{background:rgba(0,0,0,.5);border-radius:12px;height:6px;overflow:hidden;margin-bottom:10px}
+.modern-bar-fill{height:100%;width:0;background:linear-gradient(90deg,#00d4ff,#a855f7);border-radius:12px;transition:width .6s}
+.trend-bar{padding:8px 14px;border-radius:12px;font-size:10px;font-family:"Orbitron";font-weight:700;text-align:center;margin-bottom:10px}
+.trend-bar.big-trend{background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.4);color:#00d4ff}
+.trend-bar.sm-trend{background:rgba(0,255,136,.06);border:1px solid rgba(0,255,136,.4);color:#00ff88}
+.timer-box{text-align:center;padding:14px;background:rgba(0,212,255,.1);border-radius:20px}
+.timer-val{font-family:"Orbitron";font-size:24px;font-weight:800;color:#00d4ff}
+.timer-urgent{color:#ff3366!important}
+.modern-stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.m-stat-card{background:linear-gradient(135deg,#121220,#0a0a14);border-radius:20px;padding:12px;display:flex;align-items:center;gap:10px;border:1px solid rgba(0,212,255,.06)}
+.m-icon{width:34px;height:34px;background:rgba(0,0,0,.4);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--t2)}
+.m-details .m-val{font-family:"Orbitron";font-size:17px;font-weight:800}
+.m-details .m-lbl{font-size:9px;color:var(--t3);text-transform:uppercase}
+.scroll-section-title{font-size:11px;font-weight:700;margin:12px 0 8px;display:flex;gap:6px;align-items:center;text-transform:uppercase;color:var(--t2)}
+.modern-prev-box{background:rgba(20,20,30,.7);border-radius:24px;padding:12px}
+.hi{display:flex;align-items:center;gap:10px;background:rgba(12,12,22,.9);border-radius:18px;padding:11px;margin-bottom:10px;border:1px solid rgba(255,255,255,.08)}
+.hi.win-card{border-color:rgba(0,255,136,.35);background:rgba(0,255,136,.04)}
+.hi.jp-card{border-color:rgba(255,215,0,.45);background:rgba(255,215,0,.07)}
+.hi.loss-card{border-color:rgba(255,34,68,.35);background:rgba(255,34,68,.04)}
+.hi .ico{width:36px;height:36px;background:rgba(0,0,0,.4);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.det{flex:1;min-width:0}
+.per{font-family:"Orbitron";font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inf{font-size:10px;display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;color:var(--t3)}
+.num-img-sm{width:28px;height:28px;object-fit:contain;flex-shrink:0}
+.jh-result{font-size:9px;font-weight:900;letter-spacing:1px;font-family:"Orbitron"}
+.jh-win{color:#22c55e}.jh-loss{color:#ef4444}.jh-jp{color:#ffd700}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.stat-box{text-align:center;padding:12px;background:rgba(14,14,28,.96);border-radius:16px}
+.stat-box .v{font-family:"Orbitron";font-size:18px;font-weight:900}
+.stat-box .l{font-size:9px;color:var(--t3);text-transform:uppercase;margin-top:2px}
+.chart-bar{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:11px}
+.cb-track{flex:1;height:6px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden}
+.cb-fill{height:100%;border-radius:6px;transition:width .5s}
+.global-bet-chart{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.global-bet-row{display:flex;align-items:center;gap:8px;font-size:10px}
+.global-bet-label{width:46px;font-weight:700;color:#00d4ff;font-family:"Orbitron";font-size:9px}
+.global-bet-track{flex:1;height:20px;background:rgba(255,255,255,.08);border-radius:10px;overflow:hidden}
+.global-bet-fill{height:100%;width:0;background:linear-gradient(90deg,#00d4ff,#a855f7);border-radius:10px;display:flex;align-items:center;justify-content:flex-end;padding-right:5px;font-size:8px;font-weight:700;color:#fff;transition:width .5s}
+.global-bet-percent{min-width:35px;text-align:right;font-weight:600;color:var(--t2)}
+.hour-chart{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}
+.hc-fill-wrap{height:50px;background:rgba(255,255,255,.05);border-radius:8px;display:flex;align-items:flex-end;overflow:hidden}
+.hc-fill{width:100%;border-radius:8px;transition:height .5s}
+.game-container-large{height:62vh;margin:8px 0;border-radius:28px;overflow:hidden;border:2px solid rgba(0,212,255,.5);background:#000}
+.game-container-large iframe{width:100%;height:100%;border:none;background:#000}
+.hidden{display:none!important}
+.cpu-stat-line{display:flex;justify-content:space-between;margin:4px 0;border-bottom:1px solid rgba(255,255,255,.05);padding-bottom:3px;gap:8px;font-size:11px}
+.cpu-stat-line span:first-child{color:var(--t3)}
+.download-html-btn{width:100%;margin-top:12px;padding:12px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,#00d4ff,#a855f7);color:#fff;font-family:"Orbitron";font-size:11px;font-weight:800;letter-spacing:1.2px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.premium-win-popup{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:10000;display:flex;align-items:center;justify-content:center}
+.premium-win-card{position:relative;width:88%;max-width:350px;text-align:center;border-radius:36px;overflow:hidden;background:linear-gradient(160deg,#001428,#00060f,#001428);border:1.5px solid rgba(0,212,255,.7)}
+.pwc-jp{background:linear-gradient(160deg,#261b00,#0c0800,#261b00);border-color:rgba(255,215,0,.7)}
+.pwc-loss{background:linear-gradient(160deg,#1a0000,#0a0000,#1a0000);border-color:rgba(239,68,68,.5)}
+.pwc-inner{padding:28px 22px 24px}
+.pwc-ring{width:80px;height:80px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,.15),transparent);border:2px solid rgba(0,212,255,.5);overflow:hidden}
+.pwc-ring img{width:80%;height:80%;object-fit:contain}
+.pwc-title-win{font-family:"Orbitron";font-size:24px;font-weight:900;background:linear-gradient(135deg,#00d4ff,#a855f7,#00ffaa);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
+.pwc-title-jp{font-family:"Orbitron";font-size:24px;font-weight:900;color:#ffd700;margin-bottom:6px}
+.pwc-title-loss{font-family:"Orbitron";font-size:22px;font-weight:900;color:#ef4444;margin-bottom:6px}
+.pwc-subtitle{font-size:9px;color:rgba(255,255,255,.4);letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
+.pwc-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:18px}
+.pwc-cell{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:10px 6px}
+.pwc-cell-lbl{font-size:8px;color:rgba(255,255,255,.4);text-transform:uppercase;margin-bottom:4px}
+.pwc-cell-val{font-family:"Orbitron";font-size:12px;font-weight:800;color:#fff}
+.pwc-btn-win{background:linear-gradient(135deg,#00d4ff,#0088ff);border:none;border-radius:30px;padding:11px 28px;color:#fff;font-size:11px;font-weight:700;cursor:pointer;font-family:"Orbitron"}
+.pwc-btn-jp{background:linear-gradient(135deg,#ffd700,#ff8c00);border:none;border-radius:30px;padding:11px 28px;color:#000;font-size:11px;font-weight:900;cursor:pointer;font-family:"Orbitron"}
+.pwc-btn-loss{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);border-radius:30px;padding:11px 28px;color:#ef4444;font-size:11px;font-weight:700;cursor:pointer;font-family:"Orbitron"}
+.toast-msg{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:rgba(0,212,255,.9);color:#000;padding:8px 20px;border-radius:30px;font-size:12px;font-weight:800;z-index:10000;pointer-events:none;white-space:nowrap}
+
+/* DANGER LOGIN */
+#loginGate{position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(255,20,40,.35),transparent 60%),radial-gradient(ellipse 70% 50% at 50% 100%,rgba(120,20,180,.28),transparent 55%),#05050a;font-family:"Plus Jakarta Sans",sans-serif;overflow:hidden}
+#loginBox{position:relative;width:min(100%,390px);z-index:2;border-radius:24px;padding:2px;background:linear-gradient(145deg,rgba(255,20,40,.9),rgba(120,20,180,.75),rgba(255,80,0,.6),rgba(255,20,40,.9));box-shadow:0 0 60px rgba(255,20,40,.45)}
+#loginBox .inner{background:linear-gradient(160deg,#0a0410 0%,#07050f 50%,#0d0208 100%);border-radius:22px;padding:30px 24px 26px;text-align:center;position:relative;overflow:hidden}
+.warn-stripes{height:8px;width:100%;background:repeating-linear-gradient(45deg,#ff1428 0 12px,#0a0a0f 12px 24px);border-radius:6px;margin-bottom:16px}
+.warn-stripes.bottom{margin:16px 0 0}
+.login-logo{width:92px;height:92px;border-radius:50%;object-fit:cover;border:2.5px solid rgba(255,30,50,.85);margin:0 auto 14px;display:block;background:#000}
+.glitch-brand{font-family:"Orbitron";font-size:26px;font-weight:900;letter-spacing:4px;color:#fff;margin-bottom:6px}
+#loginBox .sub{font-size:10px;color:rgba(255,120,140,.75);letter-spacing:2px;text-transform:uppercase;margin-bottom:22px;font-weight:700}
+#keyInput{width:100%;padding:16px 15px;border-radius:13px;border:1.5px solid rgba(255,30,50,.35);background:rgba(15,2,6,.95);color:#fff;font-size:15px;outline:none;text-align:center;letter-spacing:3px;font-weight:800;font-family:"Orbitron";text-transform:uppercase}
+#loginBtn{width:100%;margin-top:14px;padding:15px;border:0;border-radius:13px;background:linear-gradient(100deg,#ff1428,#ff5500,#b8001e);color:#fff;font-size:14px;font-weight:900;letter-spacing:3px;font-family:"Orbitron";cursor:pointer}
+#loginError{min-height:20px;margin-top:14px;font-size:11px;color:#ff5068;font-weight:800;font-family:"Orbitron"}
+.login-foot{margin-top:16px;font-size:8px;letter-spacing:1.5px;color:rgba(255,120,140,.45);text-transform:uppercase;line-height:1.6}
+</style>
+</head>
+<body>
+
+<div id="loginGate">
+  <div id="loginBox">
+    <div class="inner">
+      <div class="warn-stripes"></div>
+      <img class="login-logo" src="https://i.postimg.cc/C1CCMGNp/IMG-20261204-143037-131.jpg" referrerpolicy="no-referrer" alt="ANIKET Logo" onerror="this.style.display='none'"/>
+      <div class="glitch-brand">ANIKET</div>
+      <div class="sub">Restricted Access • ANIKET Protocol</div>
+      <form id="loginForm" autocomplete="off">
+        <input id="keyInput" type="password" placeholder="ENTER VIP PASSWORD" maxlength="32" autocomplete="off"/>
+        <button id="loginBtn" type="submit">UNLOCK ANIKET</button>
+        <div id="loginError"></div>
+      </form>
+      <div class="warn-stripes bottom"></div>
+      <div class="login-foot"><b>ANIKET v2.0</b> • Auto Period Sync<br>Powered by ANIKET ©</div>
+    </div>
+  </div>
+</div>
+
+<div class="liq"><div class="o"></div><div class="o"></div><div class="o"></div></div>
+
+<div class="shell">
+  <header><div class="di">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="logo-wrap"><img src="https://i.postimg.cc/C1CCMGNp/IMG-20261204-143037-131.jpg" referrerpolicy="no-referrer" alt="ANIKET" onerror="this.outerHTML='A'"/></div>
+      <div><div class="app-name">ANIKET</div><div class="vip">Auto Sync · 2-Num Jackpot</div></div>
+    </div>
+    <button class="dl-hdr-btn" id="hdrDownloadBtn"><ion-icon name="download-outline"></ion-icon> HTML</button>
+  </div></header>
+
+  <div class="ca" id="ca">
+    <section id="view-home">
+      <div class="dash-hero">
+        <div class="hero-top-bar">
+          <span style="font-size:9px;font-family:'Orbitron';color:var(--t3);letter-spacing:1px">AUTO PERIOD</span>
+          <span style="font-size:10px;font-family:'Orbitron';color:var(--p);font-weight:900" id="periodLbl">—</span>
+        </div>
+        <div class="orb-wrapper">
+          <div class="orb-ring-3"></div><div class="orb-ring-2"></div><div class="orb-ring-1"></div>
+          <div class="prediction-orb">
+            <div class="orb-title">ANIKET SIGNAL</div>
+            <div class="new-pred-result" id="predSize">BIG</div>
+            <div class="pred-pair-row">
+              <img id="predNumImg1" class="pred-num-img" referrerpolicy="no-referrer" alt="n1"/>
+              <img id="predNumImg2" class="pred-num-img" referrerpolicy="no-referrer" alt="n2"/>
+            </div>
+            <div class="pred-size-badge" id="predConf">92% CONF</div>
+          </div>
+        </div>
+        <div class="nums-row" id="numsRow"></div>
+        <div class="single-number">2 NUMBERS: <span id="hotNumsLbl">6 &amp; 8</span></div>
+
+        <div class="verify-strip">
+          <div class="verify-title">Game Result Check (Tap 0–9 if arrived in game)</div>
+          <div class="verify-btns" id="verifyBtns"></div>
+        </div>
+
+        <button class="copy-btn" id="copyBtn"><ion-icon name="copy-outline"></ion-icon> COPY SIGNAL</button>
+      </div>
+
+      <div class="jackpot-counter">
+        <div><div class="jp-counter-label">Total Jackpots</div><div class="jp-counter-val" id="jpVal">0</div></div>
+        <div style="font-family:'Orbitron';font-size:9px;color:#ffd700">2-NUM HIT = JACKPOT</div>
+      </div>
+
+      <div class="gc">
+        <div class="trend-bar big-trend" id="trendBar">⚡ TREND: WAITING</div>
+        <div class="modern-bar-track"><div class="modern-bar-fill" id="confBar" style="width:0%"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--t3);font-family:'Orbitron'"><span>CONFIDENCE</span><span id="confTxt">0%</span></div>
+        <div class="timer-box" style="margin-top:12px">
+          <div style="font-size:9px;letter-spacing:2px;color:var(--t3);text-transform:uppercase;margin-bottom:4px">Auto Period Sync (30s)</div>
+          <div class="timer-val" id="timerVal">30s</div>
+        </div>
+      </div>
+
+      <div class="modern-stats-grid">
+        <div class="m-stat-card"><div class="m-icon"><ion-icon name="trending-up-outline"></ion-icon></div><div class="m-details"><div class="m-val" style="color:#00ff88" id="winsVal">0</div><div class="m-lbl">Wins</div></div></div>
+        <div class="m-stat-card"><div class="m-icon"><ion-icon name="trending-down-outline"></ion-icon></div><div class="m-details"><div class="m-val" style="color:#ff2244" id="lossVal">0</div><div class="m-lbl">Losses</div></div></div>
+        <div class="m-stat-card"><div class="m-icon"><ion-icon name="trophy-outline"></ion-icon></div><div class="m-details"><div class="m-val" style="color:#ffd700" id="jpStatVal">0</div><div class="m-lbl">Jackpots</div></div></div>
+        <div class="m-stat-card"><div class="m-icon"><ion-icon name="analytics-outline"></ion-icon></div><div class="m-details"><div class="m-val" style="color:#00d4ff" id="accVal">0%</div><div class="m-lbl">Accuracy</div></div></div>
+      </div>
+
+      <div class="scroll-section-title"><ion-icon name="time-outline"></ion-icon> Recent Results (WIN / LOSS / JACKPOT)</div>
+      <div class="modern-prev-box" id="historyBox"><div style="text-align:center;font-size:10px;color:var(--t3);padding:18px 0">Waiting for period rollover…</div></div>
+    </section>
+
+    <section id="view-game" class="hidden">
+      <div class="gc" style="text-align:center;padding:12px">
+        <div style="font-family:'Orbitron';font-size:12px;font-weight:800;color:var(--p)">🎮 ANIKET LIVE GAME</div>
+        <div style="font-size:9px;color:var(--t3);margin-top:4px" id="gamePredBanner">Signal: BIG [6, 8]</div>
+      </div>
+      <div class="game-container-large">
+        <iframe src="https://6eclubr8y.com/register?inviteCode=GY3XCDN&from=web" title="ANIKET Live Game" allow="fullscreen"></iframe>
+      </div>
+    </section>
+
+    <section id="view-history" class="hidden">
+      <div class="scroll-section-title"><ion-icon name="list-outline"></ion-icon> Full History</div>
+      <div id="fullHistory"><div style="text-align:center;font-size:10px;color:var(--t3);padding:24px 0">No history yet…</div></div>
+    </section>
+
+    <section id="view-stats" class="hidden">
+      <div class="gc">
+        <div class="scroll-section-title" style="margin-top:0"><ion-icon name="pie-chart-outline"></ion-icon> Size Distribution</div>
+        <div class="chart-bar"><span style="width:46px;color:#00d4ff;font-weight:700;font-size:9px">BIG</span><div class="cb-track"><div class="cb-fill" id="sBigBar" style="width:50%;background:#00d4ff"></div></div><span id="sBigPct" style="width:36px;text-align:right">50%</span></div>
+        <div class="chart-bar"><span style="width:46px;color:#00ff88;font-weight:700;font-size:9px">SMALL</span><div class="cb-track"><div class="cb-fill" id="sSmallBar" style="width:50%;background:#00ff88"></div></div><span id="sSmallPct" style="width:36px;text-align:right">50%</span></div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="v" id="stTotal">0</div><div class="l">Total</div></div>
+        <div class="stat-box"><div class="v" id="stAcc" style="color:#00d4ff">0%</div><div class="l">Accuracy</div></div>
+        <div class="stat-box"><div class="v" id="stWin" style="color:#00ff88">0</div><div class="l">Wins + JP</div></div>
+        <div class="stat-box"><div class="v" id="stLoss" style="color:#ff2244">0</div><div class="l">Losses</div></div>
+      </div>
+    </section>
+
+    <section id="view-settings" class="hidden">
+      <div class="gc">
+        <div class="scroll-section-title" style="margin-top:0"><ion-icon name="settings-outline"></ion-icon> ANIKET Settings</div>
+        <div class="cpu-stat-line"><span>App Name</span><span>ANIKET v2.0</span></div>
+        <div class="cpu-stat-line"><span>Period Sync</span><span style="color:#00ff88">AUTO LIVE CLOCK</span></div>
+        <div class="cpu-stat-line"><span>Password</span><span style="color:#00d4ff">ANIKET-VIP-BRO</span></div>
+        <button class="download-html-btn" id="settingsDownloadBtn"><ion-icon name="download-outline"></ion-icon> DOWNLOAD ANIKET.HTML</button>
+      </div>
+    </section>
+  </div>
+
+  <nav class="tab-bar">
+    <button class="tb on" data-view="home"><ion-icon name="home-outline"></ion-icon>Home</button>
+    <button class="tb" data-view="game"><ion-icon name="game-controller-outline"></ion-icon>Game</button>
+    <button class="tb" data-view="history"><ion-icon name="time-outline"></ion-icon>History</button>
+    <button class="tb" data-view="stats"><ion-icon name="stats-chart-outline"></ion-icon>Stats</button>
+    <button class="tb" data-view="settings"><ion-icon name="settings-outline"></ion-icon>Settings</button>
+  </nav>
+</div>
+
+<div id="popupHost"></div>
+
+<script>
+(function(){
+"use strict";
+var NUM_IMGS={"0":"https://i.postimg.cc/Wz5BdrKs/Picsart-26-07-13-23-06-52-927.png","1":"https://i.postimg.cc/4dZqwBRh/Picsart-26-07-13-23-05-45-906.png","2":"https://i.postimg.cc/DwXNTt2b/Picsart-26-07-13-23-04-28-973.png","3":"https://i.postimg.cc/ydvQjKPC/Picsart-26-07-13-23-03-27-751.png","4":"https://i.postimg.cc/wTSW00hK/Picsart-26-07-13-23-02-06-504.png","5":"https://i.postimg.cc/Y9nRg3pn/Picsart-26-07-13-23-00-52-105.png","6":"https://i.postimg.cc/wxrFj04b/Picsart-26-07-13-22-59-38-788.png","7":"https://i.postimg.cc/7LXn8VT9/Picsart-26-07-13-22-58-04-183.jpg","8":"https://i.postimg.cc/Jn23tzxB/Picsart-26-07-13-22-56-44-084.png","9":"https://i.postimg.cc/gJQMQDfX/Picsart-26-07-13-22-54-47-774.png"};
+var DIGIT_COLORS=['#ff2244','#ff6b00','#ffd700','#00ff88','#00d4ff','#4f8fff','#a855f7','#ff44cc','#ff6b9d','#00ffd5'];
+var VIP_PASS="ANIKET-VIP-BRO";
+
+var gate=document.getElementById("loginGate");
+var form=document.getElementById("loginForm");
+var keyInput=document.getElementById("keyInput");
+var errEl=document.getElementById("loginError");
+keyInput.focus();
+
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+  var val=(keyInput.value||"").trim().toUpperCase().replace(/\s+/g,"");
+  if(val===VIP_PASS){
+    errEl.textContent="";
+    gate.style.display="none";
+    if(typeof confetti==="function")confetti({particleCount:120,spread:80,origin:{y:.4}});
+  }else{
+    errEl.textContent="⛔ ACCESS DENIED — INVALID KEY";
+    keyInput.value="";
+    keyInput.focus();
+  }
+});
+
+function getLivePeriod(){
+  var ist=new Date(Date.now()+5.5*3600*1000);
+  var yyyy=ist.getUTCFullYear();
+  var mm=String(ist.getUTCMonth()+1).padStart(2,"0");
+  var dd=String(ist.getUTCDate()).padStart(2,"0");
+  var sec=ist.getUTCHours()*3600+ist.getUTCMinutes()*60+ist.getUTCSeconds();
+  var idx=Math.floor(sec/30)+1;
+  var left=30-(sec%30);
+  return {period:yyyy+mm+dd+"10005"+String(idx).padStart(4,"0"),timeLeft:left};
+}
+
+function pickTwo(size){
+  var pool=size==="BIG"?[5,6,7,8,9]:[0,1,2,3,4];
+  var i1=Math.floor(Math.random()*pool.length);
+  var n1=pool[i1];
+  var rem=pool.filter(function(n){return n!==n1;});
+  var n2=rem[Math.floor(Math.random()*rem.length)];
+  return n1<n2?[n1,n2]:[n2,n1];
+}
+
+function classify(num,pred,hot){
+  if(hot.indexOf(num)!==-1)return "JACKPOT";
+  var sz=num>=5?"BIG":"SMALL";
+  return sz===pred?"WIN":"LOSS";
+}
+
+var live0=getLivePeriod();
+var state={period:live0.period,timeLeft:live0.timeLeft,pred:"BIG",hotNums:[6,8],conf:86,wins:0,losses:0,jackpots:0,pickedNum:null,history:[]};
+var $=function(id){return document.getElementById(id);};
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function toast(msg){var t=document.createElement("div");t.className="toast-msg";t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.remove();},2000);}
+
+function downloadSelfHtml(){
+  var clone=document.documentElement.cloneNode(true);
+  var g=clone.querySelector("#loginGate");
+  if(g)g.style.display="flex";
+  var html="<!doctype html>\n"+clone.outerHTML;
+  var blob=new Blob([html],{type:"text/html;charset=utf-8"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url;a.download="ANIKET.html";document.body.appendChild(a);a.click();
+  setTimeout(function(){a.remove();URL.revokeObjectURL(url);},100);
+  toast("ANIKET.html Downloaded ✓");
+}
+$("hdrDownloadBtn").addEventListener("click",downloadSelfHtml);
+$("settingsDownloadBtn").addEventListener("click",downloadSelfHtml);
+
+function renderNums(){
+  var row=$("numsRow");row.innerHTML="";
+  for(var i=0;i<=9;i++){
+    var d=document.createElement("div");
+    var isHot=state.hotNums.indexOf(i)!==-1;
+    d.className="nb"+(isHot?" hot":"");
+    d.style.borderColor=DIGIT_COLORS[i];d.style.color=DIGIT_COLORS[i];
+    var img=document.createElement("img");img.src=NUM_IMGS[i];img.alt=String(i);img.referrerPolicy="no-referrer";
+    img.onerror=function(){var n=document.createElement("div");n.textContent=this.alt;n.style.cssText="font-family:Orbitron;font-weight:900;font-size:14px;color:inherit";this.parentNode.replaceChild(n,this);};
+    d.appendChild(img);row.appendChild(d);
+  }
+}
+
+function renderVerifyBtns(){
+  var wrap=$("verifyBtns");wrap.innerHTML="";
+  for(var i=0;i<=9;i++){
+    (function(num){
+      var b=document.createElement("button");
+      b.className="vbtn"+(state.pickedNum===num?" picked":"");
+      b.textContent=String(num);
+      b.onclick=function(){state.pickedNum=num;renderVerifyBtns();toast("Marked Game #"+num+" for Period");};
+      wrap.appendChild(b);
+    })(i);
+  }
+}
+
+function newPrediction(){
+  var isBig=Math.random()<0.5;
+  state.pred=isBig?"BIG":"SMALL";
+  state.hotNums=pickTwo(state.pred);
+  state.conf=rnd(68,97);
+  state.pickedNum=null;
+  var sizeEl=$("predSize");sizeEl.textContent=state.pred;
+  $("predConf").textContent=state.conf+"% CONF";
+  $("predNumImg1").src=NUM_IMGS[state.hotNums[0]];
+  $("predNumImg2").src=NUM_IMGS[state.hotNums[1]];
+  $("hotNumsLbl").textContent=state.hotNums[0]+" & "+state.hotNums[1];
+  $("gamePredBanner").textContent="Signal: "+state.pred+" ["+state.hotNums[0]+", "+state.hotNums[1]+"]";
+  $("confBar").style.width=state.conf+"%";
+  $("confTxt").textContent=state.conf+"%";
+  $("trendBar").className="trend-bar "+(isBig?"big-trend":"sm-trend");
+  $("trendBar").textContent="⚡ TREND: "+state.pred+" ["+state.hotNums[0]+", "+state.hotNums[1]+"]";
+  renderNums();renderVerifyBtns();
+}
+
+function updateStats(){
+  var total=state.wins+state.losses+state.jackpots;
+  var totalWin=state.wins+state.jackpots;
+  var acc=total?Math.round(totalWin/total*100):0;
+  $("winsVal").textContent=state.wins;$("lossVal").textContent=state.losses;
+  $("jpStatVal").textContent=state.jackpots;$("jpVal").textContent=state.jackpots;$("accVal").textContent=acc+"%";
+  $("stTotal").textContent=total;$("stAcc").textContent=acc+"%";
+  $("stWin").textContent=totalWin;$("stLoss").textContent=state.losses;
+  var bigCount=state.history.filter(function(h){return h.number>=5;}).length;
+  var bigPct=state.history.length?Math.round(bigCount/state.history.length*100):50;
+  $("sBigBar").style.width=bigPct+"%";$("sBigPct").textContent=bigPct+"%";
+  $("sSmallBar").style.width=(100-bigPct)+"%";$("sSmallPct").textContent=(100-bigPct)+"%";
+}
+
+function card(h){
+  var el=document.createElement("div");
+  var cls=h.status==="JACKPOT"?"jp-card":(h.status==="WIN"?"win-card":"loss-card");
+  var icon=h.status==="JACKPOT"?"🏆":(h.status==="WIN"?"✅":"❌");
+  var lblCls=h.status==="JACKPOT"?"jh-jp":(h.status==="WIN"?"jh-win":"jh-loss");
+  el.className="hi "+cls;
+  el.innerHTML='<div class="ico">'+icon+'</div>'+
+    '<div class="det"><div class="per">#'+h.period+'</div>'+
+    '<div class="inf"><span>PRED: <b style="color:#00d4ff">'+h.pred+' ['+h.hotNums[0]+','+h.hotNums[1]+']</b></span><span>GAME: <b>'+h.number+'</b></span></div></div>'+
+    '<img class="num-img-sm" referrerpolicy="no-referrer" src="'+NUM_IMGS[h.number]+'" alt="'+h.number+'" onerror="this.style.display=\'none\'"/>'+
+    '<div class="jh-result '+lblCls+'">'+h.status+'</div>';
+  return el;
+}
+
+function renderHistory(){
+  var box=$("historyBox"),full=$("fullHistory");
+  box.innerHTML="";full.innerHTML="";
+  if(!state.history.length){
+    box.innerHTML='<div style="text-align:center;font-size:10px;color:var(--t3);padding:18px 0">Waiting for period rollover…</div>';
+    full.innerHTML='<div style="text-align:center;font-size:10px;color:var(--t3);padding:24px 0">No history yet…</div>';
+    return;
+  }
+  state.history.slice(0,5).forEach(function(h){box.appendChild(card(h));});
+  state.history.forEach(function(h){full.appendChild(card(h));});
+}
+
+function showPopup(status,number,pred,hot){
+  var host=$("popupHost");
+  var cardCls=status==="JACKPOT"?"pwc-jp":(status==="LOSS"?"pwc-loss":"");
+  var titleCls=status==="JACKPOT"?"pwc-title-jp":(status==="LOSS"?"pwc-title-loss":"pwc-title-win");
+  var btnCls=status==="JACKPOT"?"pwc-btn-jp":(status==="LOSS"?"pwc-btn-loss":"pwc-btn-win");
+  host.innerHTML='<div class="premium-win-popup"><div class="premium-win-card '+cardCls+'"><div class="pwc-inner">'+
+    '<div class="pwc-ring"><img referrerpolicy="no-referrer" src="'+NUM_IMGS[number]+'" alt="'+number+'" onerror="this.outerHTML=\''+number+'\'"/></div>'+
+    '<div class="'+titleCls+'">'+status+'</div>'+
+    '<div class="pwc-subtitle">ANIKET RESULT</div>'+
+    '<div class="pwc-grid">'+
+    '<div class="pwc-cell"><div class="pwc-cell-lbl">Predict</div><div class="pwc-cell-val">'+pred+' '+hot[0]+'/'+hot[1]+'</div></div>'+
+    '<div class="pwc-cell"><div class="pwc-cell-lbl">Game #</div><div class="pwc-cell-val">'+number+'</div></div>'+
+    '<div class="pwc-cell"><div class="pwc-cell-lbl">Outcome</div><div class="pwc-cell-val">'+status+'</div></div>'+
+    '</div>'+
+    '<button class="'+btnCls+'" id="popupClose">CONTINUE</button>'+
+    '</div></div></div>';
+  $("popupClose").onclick=function(){host.innerHTML="";};
+  if(status!=="LOSS"&&typeof confetti==="function")confetti({particleCount:status==="JACKPOT"?220:130,spread:85,origin:{y:0.6}});
+}
+
+function resolvePeriod(finishedPeriod){
+  var number=state.pickedNum!==null?state.pickedNum:rnd(0,9);
+  var status=classify(number,state.pred,state.hotNums);
+  if(status==="JACKPOT")state.jackpots++;
+  else if(status==="WIN")state.wins++;
+  else state.losses++;
+  state.history.unshift({period:finishedPeriod,number:number,pred:state.pred,hotNums:state.hotNums.slice(),status:status});
+  if(state.history.length>60)state.history.pop();
+  renderHistory();updateStats();showPopup(status,number,state.pred,state.hotNums);
+}
+
+function tick(){
+  var live=getLivePeriod();
+  if(live.period!==state.period){
+    var finished=state.period;
+    state.period=live.period;
+    resolvePeriod(finished);
+    newPrediction();
+    $("periodLbl").textContent=state.period;
+  }
+  state.timeLeft=live.timeLeft;
+  var tv=$("timerVal");
+  tv.textContent=state.timeLeft+"s";
+  tv.classList.toggle("timer-urgent",state.timeLeft<=5);
+}
+
+document.querySelectorAll(".tb").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    document.querySelectorAll(".tb").forEach(function(b){b.classList.remove("on");});
+    btn.classList.add("on");
+    var view=btn.dataset.view;
+    ["home","game","history","stats","settings"].forEach(function(v){$("view-"+v).classList.toggle("hidden",v!==view);});
+    $("ca").scrollTop=0;
+  });
+});
+
+$("copyBtn").addEventListener("click",function(){
+  var txt="ANIKET | Period "+state.period+" -> "+state.pred+" ["+state.hotNums[0]+", "+state.hotNums[1]+"] ("+state.conf+"%)";
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast("Copied ✓");});}
+  else{toast("Copy: "+txt);}
+});
+
+$("periodLbl").textContent=state.period;
+newPrediction();updateStats();renderHistory();
+setInterval(tick,500);
+})();
+</script>
+</body>
+</html>

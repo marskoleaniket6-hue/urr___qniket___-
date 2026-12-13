@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ANIKET-VIP</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;900&family=Chakra+Petch:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--primary:#00ffd5;--green:#00ff99;--red:#ff3355;--gold:#ffcc00;--purple:#b366ff;--orange:#ff7b00;--bg:#04060f;--card:rgba(6,8,18,0.56);--border:rgba(0,255,213,0.24);--text:#e8f0ff;--muted:#7b92b8}
+[data-theme="aniket-dark"]{--primary:#00ffd5;--green:#00ff99;--red:#ff3355;--gold:#ffcc00;--purple:#b366ff;--orange:#ff7b00;--border:rgba(0,255,213,0.24);--text:#e8f0ff;--muted:#7b92b8}
+[data-theme="cyber-pink"]{--primary:#ff00aa;--green:#00ff88;--red:#ff2255;--gold:#ffdd00;--purple:#aa00ff;--orange:#ff6600;--border:rgba(255,0,170,0.28);--text:#ffe0f5;--muted:#b070a0}
+[data-theme="matrix-prime"]{--primary:#00ff41;--green:#39ff14;--red:#ff2222;--gold:#ccff00;--purple:#00ffcc;--orange:#88ff00;--border:rgba(0,255,65,0.28);--text:#ccffcc;--muted:#5a8a5a}
+[data-theme="blood-aniket"]{--primary:#ff2a2a;--green:#22ff88;--red:#ff0044;--gold:#ffaa00;--purple:#bb00ff;--orange:#ff5500;--border:rgba(255,42,42,0.28);--text:#ffdddd;--muted:#b06060}
+[data-theme="quantum-blue"]{--primary:#00aaff;--green:#00ffaa;--red:#ff3388;--gold:#ffdd00;--purple:#8844ff;--orange:#ff7700;--border:rgba(0,170,255,0.28);--text:#d0eaff;--muted:#6888b0}
+[data-theme="royal-prime"]{--primary:#ffd700;--green:#22cc66;--red:#ff4444;--gold:#ffd700;--purple:#aa44cc;--orange:#ff8800;--border:rgba(255,215,0,0.28);--text:#fff0cc;--muted:#b09860}
+body{background:#020208;color:var(--text);font-family:'Chakra Petch',sans-serif;font-weight:600;height:100vh;display:flex;flex-direction:column;overflow:hidden;user-select:none;font-size:13px}
+#danger-bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 6px;height:50px;flex-shrink:0;border-bottom:1px solid var(--border);background:rgba(4,6,15,0.72);backdrop-filter:blur(10px);z-index:20}
+.nav-title{font-family:'Exo 2',sans-serif;font-weight:900;font-size:15px;letter-spacing:3px;background:linear-gradient(135deg,var(--primary),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:flex;align-items:center;gap:6px}
+.theme-toggle-btn{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--purple));border:2px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px}
+.theme-menu{position:fixed;bottom:70px;right:12px;z-index:7000;display:none;flex-direction:column;gap:6px;background:rgba(0,0,0,0.92);border:1px solid var(--border);border-radius:16px;padding:10px 8px;backdrop-filter:blur(16px)}
+.theme-menu.active{display:flex}
+.theme-dot{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px}
+.theme-dot.active{border-color:#fff;transform:scale(1.1)}
+.login-gate{flex:1;display:flex;align-items:center;justify-content:center;padding:18px;z-index:10}
+.login-card{width:100%;max-width:340px;background:var(--card);backdrop-filter:blur(10px);border:1.5px solid var(--border);border-radius:20px;padding:26px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 0 40px rgba(0,255,213,0.18)}
+.login-title{font-family:'Exo 2',sans-serif;font-weight:900;font-size:20px;letter-spacing:3px;background:linear-gradient(135deg,var(--primary),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.login-sub{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:2px}
+.login-input{width:100%;background:rgba(0,0,0,0.5);border:1.5px solid var(--border);color:var(--text);padding:12px 14px;border-radius:12px;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:2px;outline:none;user-select:text;text-align:center}
+.login-btn{width:100%;background:linear-gradient(135deg,rgba(0,255,213,0.22),rgba(179,102,255,0.22));border:1.5px solid var(--primary);color:var(--primary);padding:12px;border-radius:12px;font-family:'Exo 2',sans-serif;font-size:13px;font-weight:900;letter-spacing:3px;cursor:pointer}
+.login-err{font-family:'Space Mono',monospace;font-size:10px;color:var(--red);min-height:14px}
+.container{flex:1;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:8px;gap:8px;padding-bottom:74px;z-index:10}
+.view{display:none;width:100%;max-width:345px}.view.active{display:flex;flex-direction:column;gap:8px;align-items:center}
+.ai-badge,.stats-container,.glass-box,.analysis-graph-wrap,.profile-card,.pattern-card,.pattern-stats-row{background:var(--card);backdrop-filter:blur(9px);border:1.5px solid var(--border);border-radius:16px;width:100%;max-width:345px}
+.ai-badge{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 14px;border-radius:12px}
+.ai-dot{width:8px;height:8px;border-radius:50%;background:var(--primary);box-shadow:0 0 12px var(--primary)}
+.ai-label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--primary)}
+.ai-status{font-family:'Space Mono',monospace;font-size:11px;color:var(--gold)}
+.stats-container{display:flex;justify-content:space-around;padding:8px 12px}
+.stat-item{text-align:center}
+.stat-label{font-size:8px;color:var(--muted);font-family:'Space Mono',monospace}
+.stat-count{font-size:20px;font-weight:900;font-family:'Exo 2',sans-serif}
+.win-count{color:var(--green)}.loss-count{color:var(--red)}.hit-count{color:var(--gold)}.strike-count{color:var(--primary)}
+.timer-side-wrap{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:345px;padding:0 6px}
+.timer-side-label{font-size:10px;letter-spacing:3px;color:var(--muted);font-family:'Space Mono',monospace}
+.timer-side-box{font-size:20px;font-weight:900;color:var(--primary);font-family:'Exo 2',sans-serif;background:var(--card);padding:4px 16px;border-radius:10px;border:1px solid var(--border)}
+.glass-box{padding:14px;display:flex;flex-direction:column;gap:6px}
+.period-id{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--muted);text-align:center}
+.pred-label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--primary);text-align:center}
+.pred-val{font-family:'Exo 2',sans-serif;font-size:42px;font-weight:900;line-height:1;text-align:center;letter-spacing:4px}
+.pred-val.big-val{color:var(--green)}.pred-val.small-val{color:var(--red)}
+.dual-num-wrap{display:flex;justify-content:center;align-items:center;gap:10px;margin:4px 0}
+.num-pill-box{min-width:44px;height:44px;border-radius:12px;background:rgba(0,0,0,0.45);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-size:28px;font-weight:900;color:var(--gold)}
+.ai-confidence{font-size:10px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:center;gap:4px;align-items:center}
+.badge{font-family:'Space Mono',monospace;font-size:9px;padding:3px 8px;border-radius:6px;border:1px solid var(--border);color:var(--primary);background:rgba(0,255,213,0.1)}
+.copy-btn{width:100%;background:linear-gradient(135deg,rgba(0,255,213,0.18),rgba(179,102,255,0.18));border:1.5px solid var(--primary);color:var(--primary);padding:10px;border-radius:10px;font-family:'Exo 2',sans-serif;font-size:12px;font-weight:800;letter-spacing:2px;cursor:pointer}
+.analysis-info{font-family:'Space Mono',monospace;font-size:8px;color:var(--muted);text-align:center}
+.analysis-info span{color:var(--primary)}
+table{width:100%;border-collapse:collapse;font-size:11px;max-width:345px;background:var(--card);border-radius:12px;overflow:hidden}
+th{color:var(--red);border-bottom:1px solid rgba(255,51,85,0.3);padding:6px 4px;font-family:'Space Mono',monospace;font-size:8px}
+td{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,0.06);text-align:center;font-weight:700}
+td.win{color:var(--green)}td.loss{color:var(--red)}.jackpot-cell{color:#ffd700;font-weight:900}
+.nav-bottom{display:flex;gap:6px;padding:8px 14px;border-top:1px solid var(--border);background:rgba(4,6,15,0.82);backdrop-filter:blur(10px);width:100%;justify-content:center;position:fixed;bottom:0;left:0;z-index:100}
+.nav-btn{padding:8px 14px;background:rgba(0,255,213,0.08);border:1.5px solid rgba(0,255,213,0.25);color:var(--primary);border-radius:10px;font-family:'Exo 2',sans-serif;font-size:9px;font-weight:700;cursor:pointer}
+.nav-btn.active{background:rgba(0,255,213,0.25);border-color:var(--primary)}
+.result-overlay{position:fixed;inset:0;z-index:8888;pointer-events:none;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.25s}
+.result-overlay.show-anim{opacity:1}
+.result-popup{text-align:center;padding:16px 26px;background:rgba(4,6,15,0.92);border-radius:16px;border:1.5px solid var(--border)}
+.result-text{font-family:'Exo 2',sans-serif;font-size:22px;font-weight:900;display:block}
+.bead-row{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.bead{width:20px;height:20px;border-radius:50%;font-family:'Space Mono',monospace;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.25)}
+.bead.b{background:rgba(0,255,153,0.22);color:var(--green);border-color:var(--green)}
+.bead.s{background:rgba(255,51,85,0.22);color:var(--red);border-color:var(--red)}
+.powered-by{text-align:center;font-family:'Space Mono',monospace;font-size:8px;color:var(--muted);padding:6px 0}
+</style>
+</head>
+<body data-theme="aniket-dark" oncontextmenu="return false;">
+<canvas id="danger-bg"></canvas>
+
+<div class="result-overlay" id="popupOverlay"><div class="result-popup"><span class="result-text" id="popupText">🍁WINNNN 🍁</span></div></div>
+
+<div class="theme-menu" id="themeMenu">
+  <div class="theme-dot active" style="background:linear-gradient(135deg,#00ffd5,#b366ff)" onclick="setTheme('aniket-dark',this)">🌌</div>
+  <div class="theme-dot" style="background:linear-gradient(135deg,#ff00aa,#aa00ff)" onclick="setTheme('cyber-pink',this)">💖</div>
+  <div class="theme-dot" style="background:linear-gradient(135deg,#00ff41,#ccff00)" onclick="setTheme('matrix-prime',this)">💚</div>
+  <div class="theme-dot" style="background:linear-gradient(135deg,#ff2a2a,#bb00ff)" onclick="setTheme('blood-aniket',this)">🩸</div>
+  <div class="theme-dot" style="background:linear-gradient(135deg,#00aaff,#8844ff)" onclick="setTheme('quantum-blue',this)">🔵</div>
+  <div class="theme-dot" style="background:linear-gradient(135deg,#ffd700,#aa44cc)" onclick="setTheme('royal-prime',this)">👑</div>
+</div>
+
+<div class="nav-bar">
+  <div class="nav-title">◈ ANIKET PRIME</div>
+  <button class="theme-toggle-btn" onclick="document.getElementById('themeMenu').classList.toggle('active')">🎨</button>
+</div>
+
+<div class="login-gate" id="loginGate">
+  <form class="login-card" onsubmit="return verifyAccess(event)">
+    <div class="login-title">◈ ANIKET-VIP</div>
+    <div class="login-sub">ENCRYPTED VIP ACCESS GATE</div>
+    <input type="password" id="vipKeyInput" class="login-input" placeholder="ENTER ACCESS KEY" autocomplete="off">
+    <div class="login-err" id="loginErr"></div>
+    <button type="submit" class="login-btn">UNLOCK ANIKET VIP</button>
+    <div class="badge">🛡️ UNDER 2 LVL FIXX ENGINE</div>
+    <div class="powered-by">⚡ POWERED BY ANIKET PRIME ⚡</div>
+  </form>
+</div>
+
+<div class="container" id="appMain" style="display:none;">
+  <div class="view active" id="view-dash">
+    <div class="ai-badge"><div class="ai-dot"></div><div class="ai-label">◈ ANIKET-VIP</div><div class="ai-status" id="aiStatus">⚡ LIVE</div></div>
+    <div class="stats-container">
+      <div class="stat-item"><div class="stat-label">✓ HIT</div><div class="stat-count win-count" id="w-c">0</div></div>
+      <div class="stat-item"><div class="stat-label">✗ MISS</div><div class="stat-count loss-count" id="l-c">0</div></div>
+      <div class="stat-item"><div class="stat-label">🤑 JACK</div><div class="stat-count hit-count" id="j-c">0</div></div>
+      <div class="stat-item"><div class="stat-label">📊 RATE</div><div class="stat-count strike-count" id="rate-c">0%</div></div>
+    </div>
+    <div class="analysis-info">◈ <span id="roundCount">0</span> ROUNDS | LVL: <span id="lvlStat">0/2</span> | 2-LVL WIN: <span id="u2Win">0</span> | ⚡ LIVE</div>
+    <div class="timer-side-wrap"><div class="timer-side-label">⏱ NEXT DRAW</div><div class="timer-side-box" id="timerBox">60s</div></div>
+    <div class="glass-box">
+      <div class="period-id" id="periodLabel">PERIOD: ---</div>
+      <div class="pred-label">◈ ANIKET PRIME SIGNAL ◈</div>
+      <div class="pred-val big-val" id="predSide">BIG</div>
+      <div class="dual-num-wrap" id="predNums"><div class="num-pill-box">6</div><div class="num-pill-box">8</div></div>
+      <div class="ai-confidence">
+        <span class="badge" id="lvlBadge">🛡️ LVL 0 · UNDER 2 LVL</span>
+        <span class="badge" id="confBadge">Conf: 92%</span>
+        <span class="badge" id="logicBadge">◉ CALIBRATING</span>
+      </div>
+      <div class="bead-row" id="beadRow"></div>
+      <button class="copy-btn" id="copyBtn" onclick="copySignal()">📋 COPY SIGNAL</button>
+    </div>
+    <div class="powered-by">⚡ POWERED BY ANIKET PRIME ⚡</div>
+  </div>
+
+  <div class="view" id="view-hist">
+    <table><thead><tr><th>Period</th><th>Num</th><th>Pred</th><th>Lvl</th><th>Status</th></tr></thead><tbody id="histBody"></tbody></table>
+  </div>
+
+  <div class="view" id="view-prof">
+    <div class="profile-card" style="padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px;">
+      <div class="login-title">ANIKET USER</div>
+      <div class="badge">◈ ANIKET-VIP · UNDER 2 LVL</div>
+      <div class="analysis-info">LOCKED WITH SHA-256 ZERO-KEY SHIELD</div>
+      <button class="copy-btn" onclick="lockPanel()">🔒 LOCK PANEL</button>
+    </div>
+  </div>
+</div>
+
+<div class="nav-bottom" id="navBottom" style="display:none;">
+  <button class="nav-btn active" onclick="switchTab('dash',this)">◈ DASH</button>
+  <button class="nav-btn" onclick="switchTab('hist',this)">📊 HISTORY</button>
+  <button class="nav-btn" onclick="switchTab('prof',this)">◈ PROFILE</button>
+</div>
+
+<script>
+// Salted SHA-256 verifier (Zero plaintext key stored in HTML)
+var _S = "ANIKET_SALT_9981";
+var _H = "8ac7881a244a3d5eb9a2a91df8a3f678594012f91b55f9f61b39ccedfae17e9c";
+
+async function sha256Hex(str){
+  var buf = new TextEncoder().encode(str);
+  var hash = await crypto.subtle.digest("SHA-256", buf);
+  return Array.from(new Uint8Array(hash)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+}
+
+async function verifyAccess(e){
+  e.preventDefault();
+  var val = (document.getElementById("vipKeyInput").value || "").trim();
+  var h = await sha256Hex(_S + ":" + val);
+  if(h === _H){
+    sessionStorage.setItem("aniket_ok","1");
+    document.getElementById("loginGate").style.display="none";
+    document.getElementById("appMain").style.display="flex";
+    document.getElementById("navBottom").style.display="flex";
+    startEngine();
+  } else {
+    document.getElementById("loginErr").innerText="INVALID VIP ACCESS KEY!";
+  }
+  return false;
+}
+
+function lockPanel(){
+  sessionStorage.removeItem("aniket_ok");
+  location.reload();
+}
+
+function setTheme(name, el){
+  document.body.setAttribute("data-theme", name);
+  document.querySelectorAll(".theme-dot").forEach(function(d){d.classList.remove("active");});
+  if(el) el.classList.add("active");
+  document.getElementById("themeMenu").classList.remove("active");
+}
+
+function switchTab(t, btn){
+  document.querySelectorAll(".view").forEach(function(v){v.classList.remove("active");});
+  document.querySelectorAll(".nav-btn").forEach(function(b){b.classList.remove("active");});
+  document.getElementById("view-"+t).classList.add("active");
+  btn.classList.add("active");
+}
+
+// Dangerous Background Video Canvas Loop
+(function(){
+  var c = document.getElementById("danger-bg"), ctx = c.getContext("2d");
+  var w = c.width = window.innerWidth, h = c.height = window.innerHeight, t = 0, flash = 0, bolt = [];
+  window.addEventListener("resize", function(){ w = c.width = window.innerWidth; h = c.height = window.innerHeight; });
+  function makeBolt(){
+    var segs = [], cx = Math.random()*w, cy = 0, sy = h/14;
+    for(var i=0;i<14;i++){ var nx=cx+(Math.random()-0.5)*75, ny=cy+sy; segs.push([cx,cy,nx,ny]); cx=nx; cy=ny; }
+    return segs;
+  }
+  function loop(){
+    t += 0.032;
+    ctx.fillStyle="rgba(4,2,10,0.3)"; ctx.fillRect(0,0,w,h);
+    var cx=w/2, cy=h*0.44;
+    var g=ctx.createRadialGradient(cx,cy,10,cx,cy,Math.max(w,h)*0.7);
+    g.addColorStop(0,"rgba(255,20,60,0.28)"); g.addColorStop(0.6,"rgba(0,255,213,0.06)"); g.addColorStop(1,"rgba(2,2,8,0.9)");
+    ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+    ctx.lineWidth=1;
+    for(var i=-8;i<=8;i++){
+      ctx.strokeStyle=i%2===0?"rgba(255,25,65,0.34)":"rgba(0,255,213,0.22)";
+      ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+i*w*0.16,h); ctx.moveTo(cx,cy); ctx.lineTo(cx+i*w*0.16,0); ctx.stroke();
+    }
+    var sz=(t*1.4)%1;
+    for(var k=0;k<8;k++){
+      var z=Math.pow((k+sz)/8,2.2), yb=cy+z*(h-cy), yt=cy-z*cy;
+      ctx.strokeStyle="rgba(255,35,70,"+(0.08+z*0.35)+")";
+      ctx.beginPath(); ctx.moveTo(0,yb); ctx.lineTo(w,yb); ctx.moveTo(0,yt); ctx.lineTo(w,yt); ctx.stroke();
+    }
+    if(Math.random()>0.96){ bolt=makeBolt(); flash=0.3; }
+    if(flash>0.01){
+      ctx.strokeStyle="#ff1e45"; ctx.lineWidth=2.2; ctx.beginPath();
+      bolt.forEach(function(s){ ctx.moveTo(s[0],s[1]); ctx.lineTo(s[2],s[3]); });
+      ctx.stroke(); flash*=0.85;
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+// Under-2-Level Quant Engine
+var wins=0, losses=0, jackpots=0, u2Wins=0, lvl=0, lastKey="", prevIssue="---", predSide="", predNums=[6,8], nextPeriod="---", conf=90, logicTxt="KNN";
+function showPop(txt){
+  var o=document.getElementById("popupOverlay");
+  document.getElementById("popupText").innerText=txt;
+  o.classList.add("show-anim");
+  setTimeout(function(){o.classList.remove("show-anim");},1800);
+}
+function predictFromList(list){
+  var sizes = list.map(function(x){ return parseInt(x.number,10)>=5 ? "BIG" : "SMALL"; });
+  var nums = list.map(function(x){ return parseInt(x.number,10); });
+  var bigW=0, smallW=0;
+  // KNN 4-round + Markov 2-step + Regime
+  var key4 = sizes.slice(0,4).map(function(s){return s==="BIG"?"B":"S";}).join("");
+  for(var i=1;i<sizes.length-4;i++){
+    var seg = sizes.slice(i,i+4).map(function(s){return s==="BIG"?"B":"S";}).join("");
+    if(seg===key4){ if(sizes[i-1]==="BIG") bigW+=1.5; else smallW+=1.5; }
+  }
+  var b10 = sizes.slice(0,10).filter(function(s){return s==="BIG";}).length;
+  if(b10>=6) bigW+=1.2; else if(b10<=4) smallW+=1.2;
+  if(sizes[0]===sizes[1]){ if(sizes[0]==="BIG") bigW+=0.9; else smallW+=0.9; }
+  else { if(sizes[0]==="BIG") smallW+=0.8; else bigW+=0.8; }
+  var side = bigW>=smallW ? "BIG" : "SMALL";
+  var rng = side==="BIG" ? [5,6,7,8,9] : [0,1,2,3,4];
+  var freq={}; rng.forEach(function(n){freq[n]=0;});
+  nums.slice(0,18).forEach(function(n){if(freq[n]!==undefined) freq[n]++;});
+  rng.sort(function(a,b){return freq[a]-freq[b];});
+  return { side:side, nums:[rng[0], rng[1]], conf: Math.min(97, 84 + Math.round(Math.abs(bigW-smallW)*3)) };
+}
+function copySignal(){
+  var txt = "👑◈ ANIKET-VIP ◈👑\n━━━━━━━━━━━━━━━━━━━━━━\nANIKET-VIP\nPERIOD- " + nextPeriod + "\n\nPURCHESH - " + predSide + " [ " + predNums[0] + " , " + predNums[1] + " ]\n━━━━━━━━━━━━━━━━━━━━━━\n🛡️ LEVEL    - LVL " + lvl + " (UNDER 2 LVL)\n🔥 ACCURACY - " + conf + "% SURE SHOT\n🍀 POWERED BY ANIKET-VIP 👑";
+  navigator.clipboard.writeText(txt).then(function(){
+    var b=document.getElementById("copyBtn"); b.innerText="✅ COPIED!"; setTimeout(function(){b.innerText="📋 COPY SIGNAL";},2000);
+  });
+}
+function startEngine(){
+  setInterval(async function(){
+    document.getElementById("timerBox").innerText=(60-new Date().getSeconds())+"s";
+    try{
+      var r = await fetch("https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json?pageSize=100&pageNo=1");
+      var d = await r.json();
+      var list = (d && d.data && d.data.list) ? d.data.list : [];
+      if(!list.length) return;
+      var top = list[0], k = top.issueNumber + "|" + top.number;
+      if(k === lastKey) return;
+      if(prevIssue !== "---" && predSide){
+        var n = parseInt(top.number,10), act = n>=5?"BIG":"SMALL", isW = (act===predSide), isJ = predNums.includes(n);
+        if(isW || isJ){ u2Wins++; lvl=0; } else { lvl = lvl>=2 ? 0 : lvl+1; }
+        if(isJ){ jackpots++; wins++; showPop("🤑JAKPOT🤑"); }
+        else if(isW){ wins++; showPop("🍁WINNNN 🍁"); }
+        else { losses++; showPop("💔LOSSS💔"); }
+        var st = isJ ? '<td class="jackpot-cell">🤑JAKPOT🤑</td>' : '<td class="'+(isW?'win':'loss')+'">'+(isW?'🍁WINNNN 🍁':'💔LOSSS💔')+'</td>';
+        var tr = document.createElement("tr");
+        tr.innerHTML="<td>#"+String(top.issueNumber).slice(-4)+"</td><td>"+n+"</td><td>"+predNums.join(",")+"</td><td>L"+lvl+"</td>"+st;
+        document.getElementById("histBody").prepend(tr);
+      }
+      prevIssue = top.issueNumber; lastKey = k;
+      var p = predictFromList(list);
+      predSide = p.side; predNums = p.nums; conf = p.conf;
+      nextPeriod = (BigInt(top.issueNumber)+1n).toString();
+      document.getElementById("roundCount").innerText=list.length;
+      document.getElementById("w-c").innerText=wins;
+      document.getElementById("l-c").innerText=losses;
+      document.getElementById("j-c").innerText=jackpots;
+      document.getElementById("u2Win").innerText=u2Wins;
+      document.getElementById("lvlStat").innerText=lvl+"/2";
+      document.getElementById("rate-c").innerText=(wins+losses>0?Math.round(wins*100/(wins+losses)):0)+"%";
+      document.getElementById("periodLabel").innerText="PERIOD: "+nextPeriod;
+      var ps=document.getElementById("predSide"); ps.innerText=predSide; ps.className="pred-val "+(predSide==="BIG"?"big-val":"small-val");
+      document.getElementById("predNums").innerHTML='<div class="num-pill-box">'+predNums[0]+'</div><div class="num-pill-box">'+predNums[1]+'</div>';
+      document.getElementById("lvlBadge").innerText=lvl===0?"🛡️ LVL 0 · UNDER 2 LVL":lvl===1?"⚡ LVL 1 RECOVERY":"🔥 LVL 2 MAX GUARD";
+      document.getElementById("confBadge").innerText="Conf: "+conf+"%";
+      document.getElementById("beadRow").innerHTML=list.slice(0,12).map(function(x){var b=parseInt(x.number,10)>=5; return '<div class="bead '+(b?'b':'s')+'">'+x.number+'</div>';}).join("");
+    }catch(err){}
+  },1000);
+}
+if(sessionStorage.getItem("aniket_ok")==="1"){
+  document.getElementById("loginGate").style.display="none";
+  document.getElementById("appMain").style.display="flex";
+  document.getElementById("navBottom").style.display="flex";
+  startEngine();
+}
+</script>
+</body>
+</html>
